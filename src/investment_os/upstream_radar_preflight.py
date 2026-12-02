@@ -214,7 +214,7 @@ def build_preflight(
         if last_success and (now - last_success).total_seconds() > objective.max_age_hours * 3600:
             catchup_since = last_success.isoformat()
     base["catchup_since"] = catchup_since
-    base["catchup_rule"] = "若非空，补查该时刻以来的重要变化；超过72h的入选项必须标discovery_status=catchup，不改写原发布时间。"
+    base["catchup_rule"] = f"若非空，补查该时刻以来的重要变化；超过{objective.max_age_hours}h的入选项必须标discovery_status=catchup，不改写原发布时间。"
     base["open_followups"] = [
         {key: row.get(key) for key in ("tracking_key", "title", "thesis_key", "schema_status", "run_id", "run_dir", "status", "next_check_at", "due")}
         for row in followups
@@ -355,8 +355,8 @@ def main(argv: list[str] | None = None) -> int:
         checks = required_coverage_checks(objective)
         if not checks:
             raise RuntimeError("required coverage is empty")
-        if int(objective.max_age_hours) != 72:
-            raise RuntimeError(f"max_age_hours is {objective.max_age_hours}, expected 72")
+        if int(objective.max_age_hours) <= 0:
+            raise RuntimeError(f"max_age_hours is {objective.max_age_hours}, expected a positive number of hours")
         run_dir = args.run_dir if args.run_dir else find_last_success(args.runs_root)
         reason = None if run_dir else "no prior successful run under runs-root"
         db_path = None if args.no_db else args.db

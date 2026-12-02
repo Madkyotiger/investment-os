@@ -111,7 +111,7 @@ Only `evidence` with `identity_status=match` and `full` or `excerpt` access, com
 
 ### CandidateItem
 
-Each item names its `source_id`, a stable `tracking_key`, a `thesis_key`, the fact, `prior_view`, `evidence_delta`, `interpretation`, the transmission path, a falsifier, and either `counterevidence` or `declared_gaps`. `publication_time` anchors the 72-hour freshness window. With `require_opportunity_context: true` an item also states `opportunity_hypothesis`, `affected_companies`, `expectation_gap` and `valuation_context`; "not verified" is an acceptable value, an invented one is not.
+Each item names its `source_id`, a stable `tracking_key`, a `thesis_key`, the fact, `prior_view`, `evidence_delta`, `interpretation`, the transmission path, a falsifier, and either `counterevidence` or `declared_gaps`. `publication_time` anchors the freshness window, `max_age_hours` in the config (72 in the sample; a weekly brief uses 168). With `require_opportunity_context: true` an item also states `opportunity_hypothesis`, `affected_companies`, `expectation_gap` and `valuation_context`; "not verified" is an acceptable value, an invented one is not.
 
 Every qualifying item is selected. There is no item quota in either direction.
 
@@ -121,7 +121,7 @@ Every qualifying item is selected. There is no item quota in either direction.
 - **Open questions are tracked, not forgotten.** Each selected item opens a question under its `tracking_key`. A due question is covered by a `followup_update` backed by sources from this run, or by new selected evidence under the same key. Reviewing is not resolving: an unresolved question stays `open` with a later `next_check_at`. Uncovered due questions are listed in the receipt on a publishing run and block a silent one.
 - **A run reviews what it can finish.** With `followup_review_budget: N` in the config, each run must review at most N due questions. The program picks them: a question nobody has looked at since it was opened comes first, then higher impact, then the longest wait. The other due questions stay open and are handed over as one line each (`due_deferred`). They can still be reviewed when the day's research touches them, they do not block a silent run, and the receipt counts them under `deferred_due_followups`. Without the setting every due question is required.
 - **Questions expire.** A question whose latest selected evidence is older than 14 days is no longer mandatory; no question lives longer than 45 days. New evidence under the same key restarts the clock.
-- **Gaps in the schedule are caught up.** When the last successful run is more than 72 hours old, preflight returns `catchup_since` and the packet must carry it. Items found in the catch-up window are marked as late discoveries.
+- **Gaps in the schedule are caught up.** When the last successful run is older than `max_age_hours`, preflight returns `catchup_since` and the packet must carry it. Items found in the catch-up window are marked as late discoveries.
 - **No final text, no publication.** With selected items and a submitted final, the text must be non-empty. If the packet records a `writing_gate`, only `status=pass` with `delivery_authorized=true` unblocks it.
 - **No trade instructions.** Buy, sell, hold, position-size, target-price and execution language is rejected in items and in the final text.
 - **Silence is explicit.** With `silent_no_push: true`, a run with nothing to publish stores `[SILENT]` as its final. Evidence, candidates and question reviews are still stored.
