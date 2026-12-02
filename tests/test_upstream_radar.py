@@ -226,6 +226,26 @@ def test_renderer_spaces_an_english_name_after_the_chinese_conditional(tmp_path)
     assert "若Broadcom" not in brief
 
 
+def test_preflight_cli_accepts_configured_window_and_names_it(tmp_path, capsys):
+    from investment_os.upstream_radar_preflight import main
+
+    weekly = tmp_path / "weekly.yaml"
+    weekly.write_text(CONFIG.read_text(encoding="utf-8").replace("max_age_hours: 72", "max_age_hours: 168"), encoding="utf-8")
+    out = tmp_path / "seen-state.json"
+    args = ["--runs-root", str(tmp_path / "runs"), "--out", str(out), "--no-db", "--now", AS_OF.isoformat()]
+
+    assert main(["--config", str(weekly), *args]) == 0
+    manifest = json.loads(out.read_text(encoding="utf-8"))
+    assert manifest["required_this_round"]["max_age_hours"] == 168
+    assert "超过168h" in manifest["catchup_rule"]
+    assert main(["--config", str(CONFIG), *args]) == 0
+    assert "超过72h" in json.loads(out.read_text(encoding="utf-8"))["catchup_rule"]
+    weekly.write_text(CONFIG.read_text(encoding="utf-8").replace("max_age_hours: 72", "max_age_hours: 0"), encoding="utf-8")
+    capsys.readouterr()
+    main(["--config", str(weekly), *args])
+    assert json.loads(capsys.readouterr().out)["preflight_status"] == "blocked"
+
+
 def test_preflight_keeps_six_coverage_and_does_not_treat_missing_prior_as_no_change():
     objective = load_objective(CONFIG)
     checks = required_coverage_checks(objective)
