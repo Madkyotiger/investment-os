@@ -37,7 +37,7 @@ Do not make the reader look at system internals.
 2. **Daily brief / short surface**
    - One phone screen on the reader's delivery channel for Product A.
    - Lead with one judgment.
-   - Zero to four short bullets; fewer or silence is fine.
+   - Short bullets, as many as qualify; fewer or silence is fine.
    - End with the one research action worth doing today.
    - No implementation language, no internal file names, no source-system labels.
    - Do not force Product B depth into the daily short surface.
