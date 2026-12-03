@@ -13,13 +13,13 @@ Do not jump from a pilot evidence ledger directly to cron pushes. Build the laye
 2. CXO relevance
    - Maintain a profile config with role, business exposure, asset/watchlist exposure, current projects, relevance keywords, and push constraints.
    - Rank market candidates by personal relevance, not by generic market importance.
-   - Render 3–5 items only: what changed, why it matters to the reader, what to ask, next source, kill/downgrade signal.
+   - Render every qualified item, with no fixed count (the earlier "3–5 items" was historical calibration, not a current cap): what changed, why it matters to the reader, what to ask, next source, kill/downgrade signal.
 
 3. Topic state / change tracking
    - Store per-topic state between runs.
    - Compare the current candidate pool to the previous state.
    - Mark `new`, `updated_evidence`, `priority_changed`, `unchanged`, or `dropped_from_top_pool`.
-   - Reader-facing output needs a natural “和上次相比” line. If nothing changed, say so; do not invent novelty.
+   - Reader-facing output needs a natural “和上次相比” line. If nothing qualifies, send nothing (silence is valid); do not invent novelty.
 
 4. Primary-source / watchlist hard-source layer
    - Start with source targets and identity rows before claiming live signal coverage.
@@ -60,7 +60,7 @@ Run both focused and full checks:
 
 ```bash
 uv run pytest -q
-bash scripts/run_us_china_pilot.sh
+bash scripts/run_us_china_pilot.sh   # private deployment only: not shipped in the public package
 ```
 
 The run receipt should include:

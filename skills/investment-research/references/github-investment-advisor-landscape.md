@@ -12,17 +12,6 @@ The best first solution is **not** an automatic stock-picking or trading bot. It
 4. suggest next research actions;
 5. leave trading decisions to the human.
 
-## Example public star-list findings
-
-One public GitHub star-list scan contained four repositories:
-
-| Repo | Usefulness |
-|---|---|
-| `ZhuLinsen/daily_stock_analysis` | Most directly useful ready-made shell for multi-market watchlist reports and Feishu/Telegram/email push. |
-| `virattt/dexter` | Useful as a deep financial research agent; not an adviser or execution system. |
-| `bannedbook/fanqiang` | Network/proxy related, not an investment repo. |
-| `masterking32/MasterDnsVPN` | Network/proxy related, not an investment repo. |
-
 ## Repo classes and adoption order
 
 ### Phase 1 — data and report shell

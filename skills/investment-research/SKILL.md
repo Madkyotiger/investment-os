@@ -184,10 +184,9 @@ An installed copy may add `references/local-deployment.md` for routes that exist
 
 ### Reader products and output
 
-- Product A/B/on-demand selection → `references/daily-scan-vs-triggered-rolling-deep-read.md`
+- Product A/B/on-demand selection, including daily versus named deep pack → `references/daily-scan-vs-triggered-rolling-deep-read.md`
 - Scheduled agent-researched daily brief (history and open questions, first-hand official captures, packet validation, collection report) → `docs/RADAR.md` in the investment-os repository; commands under `investment-os radar --help`
 - Real Product B execution → `references/triggered-rolling-deep-read-runbook.md`
-- Daily versus named deep pack → `references/daily-scan-vs-stock-deep-pack.md`
 - Reader style, source universe, two-tier output → `references/investment-output-style-and-source-universe.md`
 - Technical green versus reader utility → `references/product-utility-acceptance-gate.md`
 - Personal-investor relevance layer → `references/cxo-personal-intelligence-layer.md`

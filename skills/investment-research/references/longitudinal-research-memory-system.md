@@ -249,7 +249,7 @@ Functional seats are not automatically separate agents. Split Collector/Extracto
 ## Reader products
 
 - Event Alert: one major delta.
-- Daily Signal Brief: two to four publishable deltas; zero means no message; one uses Alert.
+- Daily Signal Brief (the Product A daily scan): every publishable delta, with no fixed count; zero means no message.
 - Weekly House View: one main thesis and at most two adjacent judgments.
 - Deep Research Note: filing/call/report/industry question with historical comparison.
 - Company History Dossier and Industry History Pack: durable research substrate.
